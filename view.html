@@ -1,0 +1,21 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>প্রেসক্রিপশন</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#eef3f7;color:#14252e;line-height:1.5}main{max-width:700px;margin:auto;padding:12px}#r{background:#fff;border-radius:14px;padding:18px;overflow-wrap:anywhere}h1{color:#0a5c59;margin:0;font-size:21px}h3{color:#0a5c59;margin:14px 0 4px;font-size:14px;border-bottom:1px solid #d5e0e3}.w{white-space:pre-line}.m{color:#5b6b73;font-size:13px}.rx{border-bottom:1px solid #e4ecee;padding:8px 0}button{width:100%;border:0;border-radius:12px;padding:14px;font:700 16px system-ui;background:#0a5c59;color:#fff;margin:10px 0}@media print{button{display:none}body{background:#fff}}</style>
+<main><div id="r">লোড হচ্ছে…</div><button onclick="print()">প্রিন্ট / PDF সেভ করুন</button><p class="m">এটি লিংকের মাধ্যমে পাঠানো রোগীর কপি, স্বাক্ষরিত মূল প্রেসক্রিপশন নয়। সন্দেহ হলে ডাক্তারের সাথে মিলিয়ে নিন। লিংকটি যার কাছে যাবে সে-ই তথ্য দেখতে পাবে।</p></main>
+<script>
+"use strict";
+(async()=>{const box=document.getElementById('r');try{
+ const h=location.hash.slice(1);let bytes=Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ if(h[0]==='z')bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+ const o=JSON.parse(new TextDecoder().decode(bytes));box.textContent='';
+ const el=(t,x,c)=>{if(!x)return;const e=document.createElement(t);e.textContent=String(x);if(c)e.className=c;box.append(e)};
+ const [name,degree,title,place,bmdc,phone]=o.d,[pn,age,sex]=o.p;
+ el('h1',name);el('div',[degree,title,place,bmdc&&'BMDC: '+bmdc,phone].filter(Boolean).join('\n'),'w');
+ el('h3','রোগী');el('div',[pn,age&&'বয়স '+age,sex,o.t].filter(Boolean).join(' · '));
+ if(o.x){el('h3','Diagnosis');el('div',o.x,'w')}
+ el('h3','℞');o.m.forEach(([form,n,str,gen,dose,timing,days,note],i)=>el('div',`${i+1}. ${form} ${n} ${str}${gen?' ('+gen+')':''}\n${[dose,timing,days].filter(Boolean).join(' — ')}${note?'\n'+note:''}`,'rx w'));
+ if(o.i){el('h3','পরীক্ষা-নিরীক্ষা');el('div',o.i,'w')}
+ if(o.a){el('h3','উপদেশ');el('div',o.a,'w')}
+ if(o.f){el('h3','পরবর্তী সাক্ষাৎ');el('div',o.f)}
+ if(o.y){el('h3','পেমেন্ট');el('div',o.y)}
+}catch(e){box.textContent='লিংকটি সম্পূর্ণ নয় বা সঠিক নয়। ডাক্তারকে আবার পাঠাতে বলুন।'}})();
+</script></html>
